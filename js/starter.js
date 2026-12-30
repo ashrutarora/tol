@@ -1,0 +1,16 @@
+// The example kitchen people see first. Its prices are made up, and the page says so.
+import { typical } from './cost.js'
+const I = [['paneer', 'Paneer', 380, 1, 'kg'], ['tomato', 'Tomato', 40, 1, 'kg', 92], ['onion', 'Onion', 35, 1, 'kg', 88], ['butter', 'Butter', 275, 500, 'g'], ['cream', 'Cream', 220, 1, 'l'], ['cashew', 'Cashews', 450, 500, 'g'], ['ggp', 'Ginger garlic paste', 45, 200, 'g'], ['chilli', 'Kashmiri chilli powder', 75, 100, 'g'], ['garam', 'Garam masala', 80, 100, 'g'], ['salt', 'Salt', 28, 1, 'kg'], ['rice', 'Basmati rice', 575, 5, 'kg'], ['ghee', 'Ghee', 640, 1, 'l'], ['cumin', 'Cumin', 55, 100, 'g'], ['milk', 'Milk', 66, 1, 'l'], ['tea', 'Tea leaves', 270, 500, 'g'], ['sugar', 'Sugar', 46, 1, 'kg'], ['ginger', 'Ginger', 120, 1, 'kg', 85], ['maida', 'Maida', 48, 1, 'kg'], ['choc', 'Dark chocolate', 320, 500, 'g'], ['cocoa', 'Cocoa powder', 190, 150, 'g'], ['egg', 'Eggs', 210, 30, 'piece'], ['walnut', 'Walnuts', 300, 250, 'g'], ['coffee', 'Instant coffee', 340, 100, 'g'], ['ice', 'Vanilla ice cream', 260, 1, 'l'], ['box', 'Takeaway box', 300, 50, 'piece'], ['cup', 'Paper cup', 150, 100, 'piece']]
+const R = [
+  ['pbm', 'Paneer butter masala', 1, 4, 'portion', 260, 25, 90, [['gravy', 800, 'g'], ['paneer', 500, 'g'], ['butter', 40, 'g'], ['cream', 60, 'ml'], ['box', 4, 'piece']], 'Warm the gravy with a splash of water. Add the paneer and simmer for 5 minutes. Finish with the butter and cream.'],
+  ['jeera', 'Jeera rice', 1, 4, 'portion', 120, 12, 110, [['rice', 400, 'g'], ['ghee', 2, 'tbsp'], ['cumin', 8, 'g'], ['salt', null, 'g'], ['box', 4, 'piece']], 'Soak the rice for 20 minutes. Crackle the cumin in ghee, add the rice and 700 ml water, and cook covered.'],
+  ['chai', 'Masala chai', 1, 10, 'portion', 30, 15, 420, [['milk', 1, 'l'], ['tea', 30, 'g'], ['sugar', 80, 'g'], ['ginger', 30, 'g'], ['cup', 10, 'piece']], ''],
+  ['brownie', 'Walnut brownie', 1, 16, 'piece', 90, 40, 60, [['choc', 300, 'g'], ['butter', 200, 'g'], ['sugar', 1.25, 'cup'], ['egg', 4, 'piece'], ['maida', 1, 'cup'], ['cocoa', 40, 'g'], ['walnut', 150, 'g']], 'Melt the chocolate with the butter. Whisk in the sugar and eggs, fold in the rest, and bake at 170 °C for 28 minutes.'],
+  ['cold', 'Cold coffee', 1, 1, 'portion', 130, 4, 40, [['milk', 200, 'ml'], ['ice', 120, 'ml'], ['coffee', 5, 'g'], ['sugar', 25, 'g'], ['cup', 1, 'piece']], ''],
+  ['gravy', 'Makhani gravy', 0, 1.8, 'kg', null, 45, 0, [['tomato', 1.5, 'kg'], ['onion', 400, 'g'], ['cashew', 100, 'g'], ['butter', 100, 'g'], ['cream', 200, 'ml'], ['ggp', 40, 'g'], ['chilli', 15, 'g'], ['garam', 8, 'g'], ['salt', null, 'g']], 'Cook everything but the cream until soft, blend, strain, then stir in the cream. Weigh what you end up with, because it boils down.'],
+]
+export const example = () => ({
+  v: 1, name: '', money: 'INR', target: 32, tax: 5, wage: 90, example: true, cook: [{ id: 'pbm', qty: 30 }, { id: 'jeera', qty: 30 }],
+  items: I.map(([id, name, price, qty, unit, usable = 100]) => ({ id, name, price, qty, unit, usable, ...typical(name), was: [] })),
+  recipes: R.map(([id, name, menu, makes, unit, price, minutes, sold, lines, method]) => ({ id, name, menu: !!menu, makes, unit, lines: lines.map(([of, qty, u]) => ({ of, qty, unit: u, note: '' })), price, target: null, minutes, sold, method })),
+})

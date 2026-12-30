@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tol: what every dish really costs</title>
+<meta name="description" content="Free recipe costing for cafés, home bakers and caterers. Paste a recipe, add your prices, and see what each dish costs, what to charge and what to buy.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#1d5c3f">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<div id="app">
+<header>
+  <h1><span lang="hi">तोल</span> Tol</h1>
+  <nav role="tablist" aria-label="Views"><button role="tab" id="tab-recipes" aria-controls="view">Recipes</button><button role="tab" id="tab-prices" aria-controls="view">Prices</button><button role="tab" id="tab-menu" aria-controls="view">Menu</button><button role="tab" id="tab-shop" aria-controls="view">Shopping</button></nav>
+  <div class="acts"><button id="undo" class="plain">Undo</button><button id="redo" class="plain">Redo</button><button id="files" class="btn" aria-haspopup="menu" popovertarget="menu">File</button></div>
+  <div id="menu" popover role="menu"><button role="menuitem" data-do="save">Save a file</button><button role="menuitem" data-do="open">Open a file</button><button role="menuitem" data-do="sheet">Export costs for Excel</button><button role="menuitem" data-do="empty">Start an empty book</button><button role="menuitem" data-do="example">Load the example</button></div>
+  <input id="file" type="file" accept=".json,application/json" hidden>
+</header>
+<div id="view" role="tabpanel"></div>
+</div>
+<dialog id="paste" aria-labelledby="paste-title"><h2 id="paste-title">Paste a price list</h2><p>One ingredient on each line: name, pack size, price. You can copy the cells straight from a spreadsheet.</p><textarea id="paste-text" rows="9" aria-label="Price list" placeholder="Butter 500 g 275&#10;Onion 40/kg&#10;Eggs 30 pcs 210"></textarea><div id="paste-out" role="status"></div><div class="row end"><button class="btn" id="paste-no">Cancel</button><button class="btn main" id="paste-yes">Add prices</button></div></dialog>
+<div id="toast" role="status"></div>
+<div id="paper" aria-hidden="true"></div>
+</body>
+</html>
